@@ -17,7 +17,10 @@ public class Main {
          // ensures that we don't run into 'Address already in use' errors
          serverSocket.setReuseAddress(true);
          // Wait for connection from client.
-         clientSocket = serverSocket.accept();
+         clientSocket = serverSocket.accept(); //access the client's TCP connection
+
+         clientSocket.getOutputStream().write("+PONG/n/r".getBytes());
+
        } catch (IOException e) {
          System.out.println("IOException: " + e.getMessage());
        } finally {
