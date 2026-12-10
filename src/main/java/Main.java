@@ -19,7 +19,7 @@ public class Main {
          // Wait for connection from client.
          clientSocket = serverSocket.accept(); //access the client's TCP connection
 
-         clientSocket.getOutputStream().write("+PONG/r/n".getBytes());
+         clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
 
        } catch (IOException e) {
          System.out.println("IOException: " + e.getMessage());
