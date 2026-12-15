@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.ArrayList;
 
 public class Main {
 
@@ -32,16 +33,15 @@ public class Main {
 
                         byte[] buffer = new byte[1024];
                         int bytesRead;
-                        while ((bytesRead = inputStream.read(buffer)) != -1) {
-
-                            String message = new String(buffer, 0, bytesRead);
-
+                        ArrayList<String> clientReq = new ArrayList<>();
+                        while ((bytesRead = inputStream.read(buffer)) != -1) {    
+                            String message = new String(buffer,0,bytesRead);
                             String[] parts = message.split("\r\n");
-
-                            for (int i = 0; i < parts.length; i++) {
-                                System.out.println("Index " + i + " = " + parts[i]);
-                            }
-                            
+                            int arraySize = Integer.parseInt(parts[0].substring(1));
+                            for(int i=0;<arraySize;i++){
+                                clientReq.add(parts[2+(i*2)]);
+                            }  
+                            System.out.println(clientReq);                   
                             clientSocket.getOutputStream()
                                     .write("+PONG\r\n".getBytes());
                         }
