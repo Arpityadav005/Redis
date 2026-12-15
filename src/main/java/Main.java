@@ -34,8 +34,14 @@ public class Main {
                         int bytesRead;
                         while ((bytesRead = inputStream.read(buffer)) != -1) {
 
-                            String message = new String(buffer,0,bytesRead);
-                            System.out.println(message);
+                            String message = new String(buffer, 0, bytesRead);
+
+                            String[] parts = message.split("\r\n");
+
+                            for (int i = 0; i < parts.length; i++) {
+                                System.out.println("Index " + i + " = " + parts[i]);
+                            }
+                            
                             clientSocket.getOutputStream()
                                     .write("+PONG\r\n".getBytes());
                         }
