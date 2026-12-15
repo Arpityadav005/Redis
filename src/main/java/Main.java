@@ -41,9 +41,30 @@ public class Main {
                             for(int i=0;i<arraySize;i++){
                                 clientReq.add(parts[2+(i*2)]);
                             }  
-                            System.out.println(clientReq);                   
+
+                            String value = String.join(" ", clientReq.subList(1, clientReq.size()));
+                            String command = clientReq.get(0).toUpperCase();
+
+                            String response = "";
+
+                            switch (command) {
+
+                                case "PING":
+                                    response = "+PONG\r\n";
+                                    break;
+
+                                case "ECHO":
+                                    int length = value.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
+
+                                    response = "$" + length + "\r\n"+ value + "\r\n";
+                                    break;
+
+                                default:
+                                    response = "-ERR unknown command\r\n";
+                            }
+
                             clientSocket.getOutputStream()
-                                    .write("+PONG\r\n".getBytes());
+                                .write(response.getBytes(java.nio.charset.StandardCharsets.UTF_8));
                         }
 
                         clientSocket.close();
