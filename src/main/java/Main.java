@@ -23,7 +23,8 @@ public class Main {
 
                 // Accept client connection
                 Socket clientSocket = serverSocket.accept();
-
+                
+b
                 // Create a separate thread for each client
                 Thread clientThread = new Thread(() -> {
 
@@ -32,9 +33,10 @@ public class Main {
 
                         byte[] buffer = new byte[1024];
                         int bytesRead;
-
                         while ((bytesRead = inputStream.read(buffer)) != -1) {
 
+                            String message = new String(buffer,0,bytesRead);
+                            System.out.println(message);
                             clientSocket.getOutputStream()
                                     .write("+PONG\r\n".getBytes());
                         }
