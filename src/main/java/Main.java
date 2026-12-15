@@ -38,7 +38,7 @@ public class Main {
                             String message = new String(buffer,0,bytesRead);
                             String[] parts = message.split("\r\n");
                             int arraySize = Integer.parseInt(parts[0].substring(1));
-                            for(int i=0;<arraySize;i++){
+                            for(int i=0;i<arraySize;i++){
                                 clientReq.add(parts[2+(i*2)]);
                             }  
                             System.out.println(clientReq);                   
