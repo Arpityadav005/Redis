@@ -36,8 +36,9 @@ public class Main {
 
                         byte[] buffer = new byte[1024];
                         int bytesRead;
-                        ArrayList<String> clientReq = new ArrayList<>();
+                        
                         while ((bytesRead = inputStream.read(buffer)) != -1) {    
+                            ArrayList<String> clientReq = new ArrayList<>();
                             String message = new String(buffer,0,bytesRead);
                             String[] parts = message.split("\r\n");
                             int arraySize = Integer.parseInt(parts[0].substring(1));
@@ -62,12 +63,12 @@ public class Main {
                                     response = "$" + length + "\r\n"+ value + "\r\n";
                                     break;
                                 case "SET":
-                                    hashMap.put(parts[1], parts[2]);
+                                    hashMap.put(clientReq.get(1), clientReq.get(2));
                                     response = "+OK\r\n";
                                     break;
 
                                 case "GET":
-                                    String keyValue = hashMap.get(parts[1]);
+                                    String keyValue = hashMap.get(clientReq.get(1));
                                     if (keyValue == null) {
                                         response = "$-1\r\n";
                                         break;
