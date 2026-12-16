@@ -4,6 +4,7 @@ import java.io.InputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Main {
 
@@ -13,6 +14,8 @@ public class Main {
 
         ServerSocket serverSocket = null;
         int port = 6379;
+
+        HashMap<String,String> hashMap = new HashMap<>();
 
         try {
             serverSocket = new ServerSocket(port);
@@ -58,6 +61,20 @@ public class Main {
 
                                     response = "$" + length + "\r\n"+ value + "\r\n";
                                     break;
+                                case "SET":
+                                    hashMap.put(parts[1], parts[2]);
+                                    response = "+OK\r\n";
+                                    break;
+
+                                case "GET":
+                                    String keyValue = hashMap.get(parts[1]);
+                                    if (keyValue == null) {
+                                        response = "$-1\r\n";
+                                        break;
+                                    }
+                                    int length = keyValue.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
+                                    response = "$"+length+"\r\n"+keyValue+"\r\n";
+                                    break;           
 
                                 default:
                                     response = "-ERR unknown command\r\n";
