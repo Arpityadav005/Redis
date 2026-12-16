@@ -72,8 +72,8 @@ public class Main {
                                         response = "$-1\r\n";
                                         break;
                                     }
-                                    int length = keyValue.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
-                                    response = "$"+length+"\r\n"+keyValue+"\r\n";
+                                    int lengthV = keyValue.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
+                                    response = "$"+lengthV+"\r\n"+keyValue+"\r\n";
                                     break;           
 
                                 default:
