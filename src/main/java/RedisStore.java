@@ -67,5 +67,42 @@ public class RedisStore {
     
     }
 
+    public synchronized List<String> listRange(String key, List<String> elements){
+
+        List<String> empList = new ArrayList<>();
+        int start = Integer.parseInt(elements.get(0));
+    
+        int end = Integer.parseInt(elements.get(1));
+        Object value = data.get(key);
+
+        if(value == null){
+            return empList;
+        }
+        List<String> eleList = (List<String>) value;
+
+        if(start<0){
+            start += eleList.size();
+            if(start<0) start = 0;
+        }
+        if(end<0){ 
+            end += eleList.size();
+            if(end<0) return  empList;
+        } 
+
+        if(start >= eleList.size()){
+            return empList;
+        }
+        if(start > end){
+            return empList;
+        }
+        if(end >= eleList.size()){
+            end = eleList.size()-1;
+        }
+        
+        return  new ArrayList<>(eleList.subList(start, end+1));
+        
+
+    }
+
 }
 

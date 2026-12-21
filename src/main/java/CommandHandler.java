@@ -1,4 +1,5 @@
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class CommandHandler {
@@ -21,7 +22,7 @@ public class CommandHandler {
                 respResponse = "+PONG\r\n";
                 break;
 
-            case "ECHO":
+            case "ECHO": {
 
                 String message = String.join(
                     " ",
@@ -29,15 +30,16 @@ public class CommandHandler {
                 );
 
                 int messageLength = message.getBytes(
-                    java.nio.charset.StandardCharsets.UTF_8
+                    StandardCharsets.UTF_8
                 ).length;
 
                 respResponse = "$" + messageLength +
                     "\r\n" + message + "\r\n";
 
                 break;
+            }
 
-            case "SET":
+            case "SET": {
 
                 String key = commandArguments.get(1);
                 String value = commandArguments.get(2);
@@ -55,8 +57,9 @@ public class CommandHandler {
 
                 respResponse = "+OK\r\n";
                 break;
+            }
 
-            case "GET":
+            case "GET": {
 
                 String getKey = commandArguments.get(1);
 
@@ -70,21 +73,61 @@ public class CommandHandler {
                 String stringValue = (String) storedValue;
 
                 int valueLength = stringValue.getBytes(
-                    java.nio.charset.StandardCharsets.UTF_8
+                    StandardCharsets.UTF_8
                 ).length;
 
                 respResponse = "$" + valueLength +
                     "\r\n" + stringValue + "\r\n";
 
                 break;
-            case "RPUSH":
+            }
+
+            case "RPUSH": {
+
                 String listKey = commandArguments.get(1);
 
-                int resSize = redisStore.rightPush(listKey, commandArguments.subList(2,commandArguments.size()));
+                int resSize = redisStore.rightPush(
+                    listKey,
+                    commandArguments.subList(2, commandArguments.size())
+                );
+
                 respResponse = ":" + resSize + "\r\n";
                 break;
+            }
 
+            case "LRANGE": {
 
+                String listKey = commandArguments.get(1);
+
+                List<String> rangeResult = redisStore.listRange(
+                    listKey,
+                    commandArguments.subList(2, 4)
+                );
+
+                StringBuilder response = new StringBuilder();
+
+                // RESP array header
+                response.append("*")
+                        .append(rangeResult.size())
+                        .append("\r\n");
+
+                // Convert each element into a RESP bulk string
+                for (String element : rangeResult) {
+
+                    int byteLength = element.getBytes(
+                        StandardCharsets.UTF_8
+                    ).length;
+
+                    response.append("$")
+                            .append(byteLength)
+                            .append("\r\n")
+                            .append(element)
+                            .append("\r\n");
+                }
+
+                respResponse = response.toString();
+                break;
+            }
 
             default:
                 respResponse = "-ERR unknown command\r\n";
