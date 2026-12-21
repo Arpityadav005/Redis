@@ -1,11 +1,14 @@
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class RedisStore {
 
     private final Map<String, Object> data = new HashMap<>();
     private final Map<String, Long> expiryTimes = new HashMap<>();
+
 
     // Store a value with optional expiry
     public synchronized void set(
@@ -45,4 +48,24 @@ public class RedisStore {
 
         return data.get(key);
     }
+
+    
+    public synchronized int rightPush(String key, List<String> elements) {
+        
+        Object value = data.get(key);
+        List<String> arrValue;
+        if(value == null ){
+            arrValue = new ArrayList<>();;
+            arrValue.addAll(elements);
+            data.put(key, arrValue);
+        }else{
+            arrValue = (List<String>) value;
+            arrValue.addAll(elements);
+        }
+
+        return arrValue.size();
+    
+    }
+
 }
+

@@ -77,6 +77,14 @@ public class CommandHandler {
                     "\r\n" + stringValue + "\r\n";
 
                 break;
+            case "RPUSH":
+                String listKey = commandArguments.get(1);
+
+                int resSize = redisStore.rightPush(listKey, commandArguments.subList(2,commandArguments.size()));
+                respResponse = ":" + resSize + "\r\n";
+                break;
+
+
 
             default:
                 respResponse = "-ERR unknown command\r\n";

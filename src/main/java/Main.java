@@ -42,7 +42,7 @@ public class Main {
                         while ((bytesRead = inputStream.read(buffer)) != -1) {
 
                             String message = new String(
-                                buffer, 0, bytesRead,
+                                buffer, 0, bytesRead,      // starting from 0th index to the end which is lenght of buffer
                                 java.nio.charset.StandardCharsets.UTF_8
                             );
 
