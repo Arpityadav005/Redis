@@ -129,8 +129,18 @@ public class CommandHandler {
                 break;
             }
 
+            case "LPUSH":{
+                String key = commandArguments.get(1);
+                int resSize = redisStore.leftPush(key, commandArguments.subList(2, commandArguments.size()));
+                respResponse = ":" + resSize + "\r\n";
+                break;
+
+            }
+
+
             default:
                 respResponse = "-ERR unknown command\r\n";
+                
         }
 
         return respResponse;

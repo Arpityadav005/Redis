@@ -104,5 +104,26 @@ public class RedisStore {
 
     }
 
+    public synchronized List<String> leftPush(String key,List<String> elements){
+
+        Object value = data.get(key);
+        List<String> eleList;
+        if(value == null){
+            eleList = new ArrayList<>();
+            eleList.add(key);
+            data.put(key, eleList);
+        }
+        else{
+            eleList = (List<String>) value;
+            for(int i =0 ;i<elements.size();i++){
+                eleList.add(0, elements.get(i));
+            }
+        }
+
+        return eleList.size();
+
+
+    }
+
 }
 
