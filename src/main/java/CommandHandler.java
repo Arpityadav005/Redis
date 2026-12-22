@@ -139,7 +139,7 @@ public class CommandHandler {
 
             case "LLEN":{
                 String key = commandArguments.get(1);
-                int resSize = redisStore.listLenght(key);
+                int resSize = redisStore.listLength(key);
                 respResponse = ":" + resSize + "\r\n";
 
             }
