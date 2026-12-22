@@ -110,7 +110,9 @@ public class RedisStore {
         List<String> eleList;
         if(value == null){
             eleList = new ArrayList<>();
-            eleList.add(key);
+          for (int i = 0; i < elements.size(); i++) {
+                eleList.add(0, elements.get(i));
+            }
             data.put(key, eleList);
         }
         else{
