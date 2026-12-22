@@ -140,7 +140,7 @@ public class RedisStore {
     public synchronized String leftPop(String key){
         Object value = data.get(key);
         
-        if(value == null || (list.size()==0)){
+        if(value == null){
             return  null;
         }
         List<String> list = (List<String>) value;
