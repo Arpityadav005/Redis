@@ -141,6 +141,7 @@ public class CommandHandler {
                 String key = commandArguments.get(1);
                 int resSize = redisStore.listLength(key);
                 respResponse = ":" + resSize + "\r\n";
+                break;
 
             }
 
