@@ -104,7 +104,7 @@ public class RedisStore {
 
     }
 
-    public synchronized List<String> leftPush(String key,List<String> elements){
+    public synchronized int leftPush(String key,List<String> elements){
 
         Object value = data.get(key);
         List<String> eleList;
