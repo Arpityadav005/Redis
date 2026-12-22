@@ -154,6 +154,7 @@ public class CommandHandler {
                 else{
                     respResponse = "$"+res.length()+"\r\n"+res+"\r\n";
                 }
+                break;
             }
 
 
