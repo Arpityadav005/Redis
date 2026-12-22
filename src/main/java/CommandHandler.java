@@ -146,7 +146,7 @@ public class CommandHandler {
             }
 
             case "LPOP":{
-                String key =. commandArguments.get(1);
+                String key = commandArguments.get(1);
                 String res = redisStore.leftPop(key);
                 if(res == null){
                     respResponse = "$-1\r\n";
