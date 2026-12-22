@@ -137,5 +137,20 @@ public class RedisStore {
 
     }
 
+    public synchronized String leftPop(String key){
+        Object value = data.get(key);
+        
+        if(value == null || (list.size()==0)){
+            return  null;
+        }
+        List<String> list = (List<String>) value;
+
+        if (list.isEmpty()) {
+            return  null;
+        }
+
+        return list.remove(0);
+    }
+
 }
 

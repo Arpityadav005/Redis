@@ -145,6 +145,17 @@ public class CommandHandler {
 
             }
 
+            case "LPOP":{
+                String key =. commandArguments.get(1);
+                String res = redisStore.leftPop(key);
+                if(res == null){
+                    respResponse = "$-1\r\n";
+                }
+                else{
+                    respResponse = "$"+res.length()+"\r\n"+res+"\r\n";
+                }
+            }
+
 
             default:
                 respResponse = "-ERR unknown command\r\n";
