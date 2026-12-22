@@ -127,5 +127,15 @@ public class RedisStore {
 
     }
 
+    public synchronized int listLength(String key){
+        Object value = data.get(key);
+        if(value == null){
+            return 0;
+        }else{
+            return ((List<String>)value).size();
+        }
+
+    }
+
 }
 

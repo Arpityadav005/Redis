@@ -137,6 +137,13 @@ public class CommandHandler {
 
             }
 
+            case "LLEN":{
+                String key = commandArguments.get(1);
+                int resSize = redisStore.listLenght(key);
+                respResponse = ":" + resSize + "\r\n";
+
+            }
+
 
             default:
                 respResponse = "-ERR unknown command\r\n";
