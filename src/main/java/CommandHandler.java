@@ -126,6 +126,7 @@ public class CommandHandler {
                 }
 
                 respResponse = response.toString();
+                
                 break;
             }
 
@@ -147,12 +148,29 @@ public class CommandHandler {
 
             case "LPOP":{
                 String key = commandArguments.get(1);
-                String res = redisStore.leftPop(key);
-                if(res == null){
+                
+                int targetElements = 1;
+                if(commandArguments.size()==3){
+                    targetElements = Integer.parseInt(commandArguments.get(2));    
+                }
+                List<String> resList = redisStore.leftPop(key,targetElements);
+                if(resList == null){
                     respResponse = "$-1\r\n";
                 }
+                else if(resList.size()==1){
+                    int byteLength = resList.get(0).getBytes(StandardCharsets.UTF_8).length;
+                    respResponse = "$"+byteLength+"\r\n"+resList.get(0)+"\r\n";
+                }
                 else{
-                    respResponse = "$"+res.length()+"\r\n"+res+"\r\n";
+                   StringBuilder response = new StringBuilder();
+                   response.append("*").append(resList.size()).append("\r\n");
+                   for(String element : resList){
+                    int byteLenth = element.getBytes(StandardCharsets.UTF_8).length;
+                    response.append("$").append(byteLenth).append("\r\n").append(element).append("\r\n");
+
+                   }
+
+                   respResponse = response.toString();
                 }
                 break;
             }

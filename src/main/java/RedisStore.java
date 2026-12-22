@@ -137,9 +137,9 @@ public class RedisStore {
 
     }
 
-    public synchronized String leftPop(String key){
+    public synchronized List<String> leftPop(String key,int targetElements){
         Object value = data.get(key);
-        
+        List<String> resList = new ArrayList<>();
         if(value == null){
             return  null;
         }
@@ -148,8 +148,11 @@ public class RedisStore {
         if (list.isEmpty()) {
             return  null;
         }
+        for(int i=0;i<targetElements;i++){
+            resList.add(list.remove(0));
+        }
 
-        return list.remove(0);
+        return resList;
     }
 
 }
